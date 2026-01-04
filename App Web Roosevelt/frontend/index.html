@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventario</title>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <h1>Inventario</h1>
+  <input id="name" placeholder="Producto"/>
+  <input id="category" placeholder="Categoría"/>
+  <input id="quantity" type="number" placeholder="Cantidad"/>
+  <input id="price" type="number" placeholder="Precio"/>
+  <button onclick="add()">Agregar</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    async function load() {
+      const res = await axios.get('http://localhost:3000/api/products');
+      document.getElementById('list').innerHTML =
+        res.data.map(p => `<li>${p.name} - ${p.quantity}</li>`).join('');
+    }
+
+    async function add() {
+      await axios.post('http://localhost:3000/api/products', {
+        name: name.value,
+        category: category.value,
+        quantity: quantity.value,
+        price: price.value
+      });
+      load();
+    }
+    load();
+  </script>
+</body>
+</html>
